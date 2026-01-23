@@ -1,5 +1,6 @@
+import { env } from "@cadence/env/web";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2 } from "lucide-react";
+import { IconLoader2 } from "@tabler/icons-react";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -23,7 +24,6 @@ import {
 import { Input } from "@/components/ui/input";
 import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
-import { env } from "@base/env/web";
 
 const formSchema = z.object({
 	email: z.string().email(),
@@ -48,7 +48,6 @@ export function ForgotPasswordForm({
 		const { error } = await authClient.requestPasswordReset({
 			email: values.email,
 			redirectTo: `${env.VITE_BASE_URL}/reset-password`,
-			
 		});
 
 		if (error) {
@@ -94,7 +93,7 @@ export function ForgotPasswordForm({
 							</Field>
 							<Button className="w-full" disabled={isLoading} type="submit">
 								{isLoading ? (
-									<Loader2 className="size-4 animate-spin" />
+									<IconLoader2 className="size-4 animate-spin" />
 								) : (
 									"Reset Password"
 								)}

@@ -1,16 +1,18 @@
+import { env } from "@cadence/env/web";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { env } from "@base/env/web";
 import {
 	IconBrandGithubFilled,
 	IconBrandGoogleFilled,
+	IconEye,
+	IconEyeOff,
 	IconLoader2,
 } from "@tabler/icons-react";
-import { Link, redirect, useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import {
 	Card,
 	CardContent,
@@ -27,11 +29,11 @@ import {
 	FieldSeparator,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { usePending } from "@/components/ui/pending";
 import { authClient, sessionQueryOptions } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
+import { useModal } from "@/stores/modal.store";
 import { queryClient } from "@/utils/orpc";
-import { usePending } from "@/components/ui/pending";
-import { useState } from "react";
 
 const signInSchema = z.object({
 	email: z.email("Invalid email address"),
@@ -45,6 +47,7 @@ export default function SignInForm({
 	...props
 }: React.ComponentProps<"div">) {
 	const navigate = useNavigate();
+	const { open } = useModal();
 	const form = useForm<SignInValues>({
 		resolver: zodResolver(signInSchema),
 		defaultValues: {
@@ -53,24 +56,24 @@ export default function SignInForm({
 		},
 	});
 	const [isSubmitting, setIsSubmitting] = useState(false);
-	const {pendingProps, isPending} = usePending({isPending: isSubmitting});
+	const [showPassword, setShowPassword] = useState(false);
+	const { pendingProps, isPending } = usePending({ isPending: isSubmitting });
 
 	const handleSocialSignIn = async (provider: "google" | "github") => {
 		await authClient.signIn.social({
 			provider,
-			callbackURL: `${env.VITE_BASE_URL}/dashboard`,
+			callbackURL: `${env.VITE_BASE_URL}/home`,
 		});
 	};
 
 	const onSubmit = async (data: SignInValues) => {
 		setIsSubmitting(true);
-		
+
 		toast.promise(
 			(async () => {
 				const { data: resData, error } = await authClient.signIn.email({
 					email: data.email,
 					password: data.password,
-
 				});
 
 				if (error) {
@@ -79,7 +82,7 @@ export default function SignInForm({
 				}
 
 				await queryClient.refetchQueries(sessionQueryOptions);
-				navigate({ to: "/dashboard" });
+				navigate({ to: "/$slug/home", params: { slug: "active" } });
 				return resData;
 			})(),
 			{
@@ -103,8 +106,9 @@ export default function SignInForm({
 					<form onSubmit={form.handleSubmit(onSubmit)}>
 						<FieldGroup>
 							<Field className="grid grid-cols-2 gap-4">
-								<Button disabled={isPending}
-								{...pendingProps}
+								<Button
+									disabled={isPending}
+									{...pendingProps}
 									variant="outline"
 									type="button"
 									onClick={() => handleSocialSignIn("github")}
@@ -113,7 +117,8 @@ export default function SignInForm({
 									<IconBrandGithubFilled className="mr-2 h-4 w-4" />
 									Github
 								</Button>
-								<Button disabled={isPending}
+								<Button
+									disabled={isPending}
 									variant="outline"
 									{...pendingProps}
 									type="button"
@@ -153,25 +158,39 @@ export default function SignInForm({
 							<Field>
 								<div className="flex items-center">
 									<FieldLabel htmlFor="password">Password</FieldLabel>
-									<Link
-										to={"/forgot-password"}
+									<button
+										type="button"
+										onClick={() => open({ type: "FORGOT_PASSWORD" })}
 										className="ml-auto text-sm underline-offset-4 hover:underline"
 									>
 										Forgot your password?
-									</Link>
+									</button>
 								</div>
 								<Controller
 									control={form.control}
 									name="password"
 									render={({ field, fieldState }) => (
 										<>
-											<Input
-												{...field}
-												id="password"
-												type="password"
-												disabled={isPending}
-												autoComplete="current-password"
-											/>
+											<div className="relative">
+												<Input
+													{...field}
+													id="password"
+													type={showPassword ? "text" : "password"}
+													disabled={isPending}
+													autoComplete="current-password"
+												/>
+												<button
+													type="button"
+													onClick={() => setShowPassword(!showPassword)}
+													className="absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+												>
+													{showPassword ? (
+														<IconEyeOff size={18} />
+													) : (
+														<IconEye size={18} />
+													)}
+												</button>
+											</div>
 											{fieldState.error && (
 												<FieldError errors={[fieldState.error]} />
 											)}
@@ -181,8 +200,9 @@ export default function SignInForm({
 							</Field>
 							<Field>
 								<Button type="submit" disabled={isPending} {...pendingProps}>
- {isPending && <IconLoader2 className="size-4 animate-spin" />}
-        {isPending ? "Signing in..." : "Sign in"}								</Button>
+									{isPending && <IconLoader2 className="size-4 animate-spin" />}
+									{isPending ? "Signing in..." : "Sign in"}{" "}
+								</Button>
 								<FieldDescription className="text-center">
 									Don&apos;t have an account?{" "}
 									<Link to="/sign-up" className="text-primary hover:underline">

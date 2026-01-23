@@ -1,27 +1,27 @@
 {
-  "name": "@base/auth",
-  "type": "module",
-  "exports": {
-    ".": {
-      "default": "./src/index.ts"
-    },
-    "./*": {
-      "default": "./src/*.ts"
-    }
-  },
-  "scripts": {},
-  "dependencies": {
-    "@base/db": "workspace:*",
-    "@base/transactional": "workspace:*",
-    "@base/env": "workspace:*",
-    "@better-auth/expo": "catalog:",
-    "better-auth": "catalog:",
-    "dotenv": "catalog:",
-    "resend": "^6.6.0",
-    "zod": "catalog:"
-  },
-  "devDependencies": {
-    "@base/config": "workspace:*",
-    "typescript": "catalog:"
-  }
+	"name": "@cadence/auth",
+	"type": "module",
+	"exports": {
+		".": {
+			"default": "./src/index.ts"
+		},
+		"./*": {
+			"default": "./src/*.ts"
+		}
+	},
+	"scripts": {},
+	"dependencies": {
+		"@better-auth/expo": "catalog:",
+		"@cadence/db": "workspace:*",
+		"@cadence/env": "workspace:*",
+		"@cadence/transactional": "workspace:*",
+		"better-auth": "catalog:",
+		"dotenv": "catalog:",
+		"resend": "^6.8.0",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@cadence/config": "workspace:*",
+		"typescript": "catalog:"
+	}
 }

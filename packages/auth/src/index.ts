@@ -1,16 +1,18 @@
 import { expo } from "@better-auth/expo";
-
-import { db } from "@base/db";
-import * as schema from "@base/db/schema/auth";
-import { customSession } from "better-auth/plugins";
-import { env } from "@base/env/server";
+import { db } from "@cadence/db";
+import * as authRepo from "@cadence/db/repository/auth.repo";
+import * as schema from "@cadence/db/schema/auth";
+import { env } from "@cadence/env/server";
+import ChangeEmail from "@cadence/transactional/changeEmail";
+import DeleteAccountEmail from "@cadence/transactional/deleteAccount";
+import ResetPassword from "@cadence/transactional/resetPassword";
+import VerifyEmail from "@cadence/transactional/verifyEmail";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { customSession, organization } from "better-auth/plugins";
 import { Resend } from "resend";
-import VerifyEmail from "@base/transactional/verifyEmail";
-import ResetPassword from "@base/transactional/resetPassword";
-import ChangeEmail from "@base/transactional/changeEmail";
-import { waitUntil } from "cloudflare:workers";
+import { admin, member, owner } from "./permissions";
+
 const resend = new Resend(env.RESEND_API_KEY as string);
 export const auth = betterAuth({
 	database: drizzleAdapter(db, {
@@ -21,7 +23,7 @@ export const auth = betterAuth({
 	emailAndPassword: {
 		enabled: true,
 		requireEmailVerification: false,
-		sendResetPassword: async (data, request) => {
+		sendResetPassword: async (data) => {
 			const { user, url } = data;
 			await resend.emails.send({
 				from: `${env.RESEND_EMAIL_SENDER_NAME} <${env.RESEND_EMAIL_SENDER_ADDRESS}>`,
@@ -37,8 +39,7 @@ export const auth = betterAuth({
 	},
 
 	emailVerification: {
-		// sendOnSignUp: true,
-		autoSignInAfterVerification: true,
+		sendOnSignUp: true,
 		sendVerificationEmail: async ({ user, url }) => {
 			await resend.emails.send({
 				from: `${env.RESEND_EMAIL_SENDER_NAME} <${env.RESEND_EMAIL_SENDER_ADDRESS}>`,
@@ -49,7 +50,7 @@ export const auth = betterAuth({
 		},
 	},
 
-/* 	 session: {
+	/* 	 session: {
 	   cookieCache: {
 	     enabled: true,
 	     maxAge: 2*60,
@@ -71,35 +72,35 @@ export const auth = betterAuth({
 	secret: env.BETTER_AUTH_SECRET,
 	baseURL: env.BETTER_AUTH_URL,
 
-user: {
-  changeEmail: {
-    enabled: true,
-    updateEmailWithoutVerification: false, 
-	async sendChangeEmailVerification(data, request) {
-		const { user,newEmail, url } = data;
-		console.log("sendChangeEmailVerification", data, request);
-		await resend.emails.send({
-			from: `${env.RESEND_EMAIL_SENDER_NAME} <${env.RESEND_EMAIL_SENDER_ADDRESS}>`,
-			to: newEmail,
-			subject: "Verify your email",
-			react: VerifyEmail({ username: user.name, verifyUrl: url }),
-		});
-	},
-	async sendChangeEmailConfirmation({ user, newEmail, url }) {
-      await resend.emails.send({
-        from: `${env.RESEND_EMAIL_SENDER_NAME} <${env.RESEND_EMAIL_SENDER_ADDRESS}>`,
-        to: user.email,
-        subject: "Approve email change",
-        react: ChangeEmail({
-          username: user.name,
-          newEmail,
-          changeEmailUrl: url,
-        }),
-      }) ;
-      
-    },
-  },
-		
+	user: {
+		deleteUser: {
+			enabled: true,
+			sendDeleteAccountVerification: async ({ user, url }) => {
+				await resend.emails.send({
+					from: `${env.RESEND_EMAIL_SENDER_NAME} <${env.RESEND_EMAIL_SENDER_ADDRESS}>`,
+					to: user.email,
+					subject: "Delete your account",
+					react: DeleteAccountEmail({ username: user.name, deleteUrl: url }),
+				});
+			},
+		},
+		changeEmail: {
+			enabled: true,
+			updateEmailWithoutVerification: false,
+			async sendChangeEmailConfirmation({ user, newEmail, url }) {
+				await resend.emails.send({
+					from: `${env.RESEND_EMAIL_SENDER_NAME} <${env.RESEND_EMAIL_SENDER_ADDRESS}>`,
+					to: user.email,
+					subject: "Approve email change",
+					react: ChangeEmail({
+						username: user.name,
+						newEmail,
+						changeEmailUrl: url,
+					}),
+				});
+			},
+		},
+
 		additionalFields: {
 			onboardingCompleted: {
 				type: "date",
@@ -128,15 +129,53 @@ user: {
 	},
 
 	plugins: [
+		organization({
+			roles: {
+				owner,
+				admin,
+				member,
+			},
+			organizationHooks: {
+				afterCreateOrganization: async ({ organization, user }) => {
+					//Init workspace
+					await Promise.all([]);
+				},
+			},
+		}),
 		expo(),
-		customSession(async ({ user,session }) => {
+
+		customSession(async ({ user, session }) => {
+			const activeOrganizationId = (session as any).activeOrganizationId;
+			let memberData = null;
+
+			if (activeOrganizationId) {
+				memberData = await authRepo.getMemberByOrganizationId(
+					user.id,
+					activeOrganizationId,
+				);
+			}
+
+			if (!memberData) {
+				memberData = await authRepo.getMember(user.id);
+			}
+
+			const activeOrganization = memberData?.organization
+				? {
+						id: memberData.organization.id,
+						slug: memberData.organization.slug,
+					}
+				: null;
+
 			return {
 				user: {
 					...user,
-					onboardingCompleted: (user as any).onboardingCompleted,
+					onboardingCompleted: (
+						user as { onboardingCompleted?: string | Date | null }
+					).onboardingCompleted,
 				},
 				session: {
 					...session,
+					activeOrganization,
 				},
 			};
 		}),

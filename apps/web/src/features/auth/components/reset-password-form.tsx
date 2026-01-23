@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2 } from "lucide-react";
+import { IconLoader2 } from "@tabler/icons-react";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -27,7 +27,9 @@ import { cn } from "@/lib/utils";
 const formSchema = z
 	.object({
 		password: z.string().min(8, "Password must be at least 8 characters"),
-		confirmPassword: z.string().min(8, "Password must be at least 8 characters"),
+		confirmPassword: z
+			.string()
+			.min(8, "Password must be at least 8 characters"),
 	})
 	.refine((data) => data.password === data.confirmPassword, {
 		message: "Passwords do not match",
@@ -113,7 +115,7 @@ export function ResetPasswordForm({
 							</Field>
 							<Button className="w-full" disabled={isLoading} type="submit">
 								{isLoading ? (
-									<Loader2 className="size-4 animate-spin" />
+									<IconLoader2 className="size-4 animate-spin" />
 								) : (
 									"Reset Password"
 								)}
