@@ -1,0 +1,68 @@
+import { sql } from "drizzle-orm";
+import {
+	type AnyPgColumn,
+	bigint,
+	index,
+	integer,
+	jsonb,
+	pgTable,
+	timestamp,
+	uuid,
+	varchar,
+} from "drizzle-orm/pg-core";
+import type { SerializedEditorState } from "../lib/types";
+import { timestamps } from "../utils/timestamps";
+import { organization, user } from "./auth";
+import { projectStatuses } from "./project-status";
+
+export const projects = pgTable(
+	"project",
+	{
+		id: bigint("id", { mode: "bigint" })
+			.primaryKey()
+			.generatedAlwaysAsIdentity(),
+		publicId: uuid("public_id")
+			.notNull()
+			.unique()
+			.default(sql`uuid_generate_v7()`),
+		name: varchar("name", { length: 255 }).notNull(),
+		description: jsonb("description").$type<SerializedEditorState>(),
+		summary: varchar("summary", { length: 255 }),
+		priority: integer("priority").default(0).notNull(),
+		statusId: bigint("status_id", { mode: "bigint" })
+			.notNull()
+			.references(() => projectStatuses.id),
+		startDate: timestamp("start_date", {
+			mode: "date",
+			precision: 3,
+			withTimezone: true,
+		}),
+		targetDate: timestamp("target_date", {
+			mode: "date",
+			precision: 3,
+			withTimezone: true,
+		}),
+		position: varchar("position", { length: 32 }).notNull(),
+		colorCode: varchar("color_code", { length: 255 }).notNull(),
+		parentId: bigint("parent_id", { mode: "bigint" }).references(
+			(): AnyPgColumn => projects.id,
+		),
+		icon: varchar("icon", { length: 255 }).notNull(),
+		createdBy: uuid("created_by")
+			.notNull()
+			.references(() => user.id),
+		organizationId: uuid("organization_id")
+			.notNull()
+			.references(() => organization.id, { onDelete: "cascade" }),
+		deletedBy: uuid("deleted_by").references(() => user.id, {
+			onDelete: "set null",
+		}),
+
+		...timestamps,
+	},
+	(table) => [
+		index("project_organizationId_idx").on(table.organizationId),
+		index("project_createdBy_idx").on(table.createdBy),
+		index("project_parentId_idx").on(table.parentId),
+	],
+).enableRLS();

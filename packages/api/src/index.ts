@@ -50,7 +50,7 @@ const requireActiveOrganization = o.middleware(async ({ context, next }) => {
 
 export const protectedProcedure = publicProcedure.use(requireAuth);
 
-export const workspaceProcedure = publicProcedure.use(
+export const workspaceProcedure = protectedProcedure.use(
 	requireActiveOrganization,
 );
 

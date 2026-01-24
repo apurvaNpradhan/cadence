@@ -1,15 +1,18 @@
 import { DEFAULT_PROJECT_STATUSES } from "@cadence/shared/constants";
 import { desc, eq } from "drizzle-orm";
 import type z from "zod";
-import type { dbClient } from "..";
-import type { CreateProjectStatusSchema } from "../lib/zod-validators";
-import { projectStatuses } from "../schema/project-statuses";
+import type { DB, dbClient } from "..";
+import type {
+	CreateProjectStatusSchema,
+	UpdateProjectStatusSchema,
+} from "../lib/zod-validators";
+import { projectStatuses } from "../schema/project-status";
 
 export const projectStatusRepo = {
-	getAll: async (db: dbClient, args: { organizationId: string }) => {
-		const result = await db.query.projectStatuses.findMany({
+	getAll: async (db: DB, args: { organizationId: string }) => {
+		return await db.query.projectStatuses.findMany({
 			columns: {
-				publicId: true,
+				id: true,
 				name: true,
 				description: true,
 				colorCode: true,
@@ -21,27 +24,33 @@ export const projectStatusRepo = {
 			where: eq(projectStatuses.organizationId, args.organizationId),
 			orderBy: desc(projectStatuses.position),
 		});
-		return result;
 	},
-	create: async (
-		db: dbClient,
-		args: {
-			input: z.infer<typeof CreateProjectStatusSchema>;
-		},
-	) => {
-		const { input } = args;
-		return await db.insert(projectStatuses).values(input).returning({
-			id: projectStatuses.publicId,
-		});
-	},
-	createDefaults: async (
-		db: dbClient,
-		args: {
-			organizationId: string;
-			userId: string;
-		},
-	) => {
+
+	getIdByPublicId: async (db: DB, args: { publicId: string }) => {
 		const result = await db
+			.select({ id: projectStatuses.id })
+			.from(projectStatuses)
+			.where(eq(projectStatuses.publicId, args.publicId))
+			.limit(1);
+
+		return result[0]?.id ?? null;
+	},
+
+	create: async (
+		db: DB,
+		args: { input: z.infer<typeof CreateProjectStatusSchema> },
+	) => {
+		return await db
+			.insert(projectStatuses)
+			.values(args.input)
+			.returning({ id: projectStatuses.id });
+	},
+
+	createDefaults: async (
+		db: DB,
+		args: { organizationId: string; userId: string },
+	) => {
+		return await db
 			.insert(projectStatuses)
 			.values(
 				DEFAULT_PROJECT_STATUSES.map((status) => ({
@@ -50,44 +59,38 @@ export const projectStatusRepo = {
 					createdBy: args.userId,
 				})),
 			)
-			.returning({
-				id: projectStatuses.publicId,
-			});
-
-		return result;
+			.returning({ id: projectStatuses.id });
 	},
-	getLastPosition: async (db: dbClient, args: { workspaceId: string }) => {
+
+	getLastPosition: async (db: DB, args: { organizationId: string }) => {
 		const result = await db
-			.select({
-				position: projectStatuses.position,
-			})
+			.select({ position: projectStatuses.position })
 			.from(projectStatuses)
-			.where(eq(projectStatuses.organizationId, args.workspaceId))
+			.where(eq(projectStatuses.organizationId, args.organizationId))
 			.orderBy(desc(projectStatuses.position))
 			.limit(1);
+
 		return result[0]?.position ?? null;
 	},
+
 	update: async (
-		db: dbClient,
+		db: DB,
 		args: {
-			publicId: string;
-			input: Partial<z.infer<typeof CreateProjectStatusSchema>>;
+			id: bigint;
+			input: z.infer<typeof UpdateProjectStatusSchema>;
 		},
 	) => {
 		return await db
 			.update(projectStatuses)
 			.set(args.input)
-			.where(eq(projectStatuses.publicId, args.publicId))
-			.returning({
-				id: projectStatuses.publicId,
-			});
+			.where(eq(projectStatuses.id, args.id))
+			.returning({ id: projectStatuses.id });
 	},
-	delete: async (db: dbClient, args: { publicId: string }) => {
+
+	delete: async (db: DB, args: { id: bigint }) => {
 		return await db
 			.delete(projectStatuses)
-			.where(eq(projectStatuses.publicId, args.publicId))
-			.returning({
-				id: projectStatuses.publicId,
-			});
+			.where(eq(projectStatuses.id, args.id))
+			.returning({ id: projectStatuses.id });
 	},
 };

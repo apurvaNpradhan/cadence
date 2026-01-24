@@ -1,6 +1,7 @@
 import { expo } from "@better-auth/expo";
 import { db } from "@cadence/db";
 import * as authRepo from "@cadence/db/repository/auth.repo";
+import { labelRepo } from "@cadence/db/repository/label.repo";
 import { projectStatusRepo } from "@cadence/db/repository/project-status.repo";
 import * as schema from "@cadence/db/schema/auth";
 import { env } from "@cadence/env/server";
@@ -141,6 +142,10 @@ export const auth = betterAuth({
 					//Init workspace
 					await Promise.all([
 						await projectStatusRepo.createDefaults(db, {
+							organizationId: organization.id,
+							userId: user.id,
+						}),
+						await labelRepo.createDefaultLabels(db, {
 							organizationId: organization.id,
 							userId: user.id,
 						}),

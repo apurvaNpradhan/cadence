@@ -7,7 +7,7 @@ import z from "zod";
 import {
 	projectStatuses,
 	projectStatusesTypes,
-} from "../../schema/project-statuses";
+} from "../../schema/project-status";
 import { NameSchema, OptionalNameSchema } from "./common";
 
 export const SelectProjectStatusSchema = createSelectSchema(

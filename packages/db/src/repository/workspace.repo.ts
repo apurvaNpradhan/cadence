@@ -26,6 +26,16 @@ export const workspaceRepo = {
 						updatedAt: true,
 					},
 				},
+				labels: {
+					columns: {
+						id: true,
+						name: true,
+						colorCode: true,
+						createdAt: true,
+						updatedAt: true,
+						contentType: true,
+					},
+				},
 			},
 		});
 		return result;

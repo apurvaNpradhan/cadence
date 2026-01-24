@@ -1,6 +1,8 @@
 import { ORPCError, type RouterClient } from "@orpc/server";
 import { z } from "zod";
 import { protectedProcedure, publicProcedure } from "../index";
+import { labelRouter } from "./label";
+import { projectRouter } from "./project";
 import { projectStatusRouter } from "./project-status";
 import { workspaceRouter } from "./workspace";
 
@@ -14,6 +16,8 @@ const ALLOWED_MIME_TYPES = [
 export const appRouter = {
 	workspace: workspaceRouter,
 	projectStatus: projectStatusRouter,
+	project: projectRouter,
+	label: labelRouter,
 	healthCheck: publicProcedure.handler(() => {
 		return "OK";
 	}),
