@@ -12,6 +12,7 @@
 	"scripts": {},
 	"dependencies": {
 		"@cadence/auth": "workspace:*",
+		"@cadence/shared": "workspace:*",
 		"@cadence/db": "workspace:*",
 		"@cadence/env": "workspace:*",
 		"@orpc/client": "catalog:",

@@ -119,6 +119,16 @@ export function SettingSidebar({
 						</SidebarMenuButton>
 					</SidebarGroupContent>
 				</SidebarGroup>
+				<SidebarGroup className="p-0">
+					<SidebarGroupLabel className="font-medium text-muted-foreground/80">
+						Projects
+					</SidebarGroupLabel>
+				</SidebarGroup>
+				<SidebarGroup className="p-0">
+					<SidebarGroupLabel className="font-medium text-muted-foreground/80">
+						Tasks
+					</SidebarGroupLabel>
+				</SidebarGroup>
 			</SidebarContent>
 		</Sidebar>
 	);

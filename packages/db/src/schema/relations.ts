@@ -7,6 +7,7 @@ import {
 	session,
 	user,
 } from "./auth";
+import { projectStatuses } from "./project-statuses";
 export const userRelations = relations(user, ({ many }) => ({
 	sessions: many(session),
 	accounts: many(account),
@@ -33,6 +34,7 @@ export const accountRelations = relations(account, ({ one }) => ({
 export const organizationRelations = relations(organization, ({ many }) => ({
 	members: many(member),
 	invitations: many(invitation),
+	projectStatuses: many(projectStatuses),
 }));
 
 export const memberRelations = relations(member, ({ one }) => ({
@@ -56,3 +58,17 @@ export const invitationRelations = relations(invitation, ({ one }) => ({
 		references: [user.id],
 	}),
 }));
+
+export const projectStatusesRelations = relations(
+	projectStatuses,
+	({ one }) => ({
+		organization: one(organization, {
+			fields: [projectStatuses.organizationId],
+			references: [organization.id],
+		}),
+		user: one(user, {
+			fields: [projectStatuses.createdBy],
+			references: [user.id],
+		}),
+	}),
+);

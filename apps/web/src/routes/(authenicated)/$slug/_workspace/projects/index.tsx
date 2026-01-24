@@ -1,19 +1,38 @@
 import { createFileRoute } from "@tanstack/react-router";
-import MainLayout from "@/components/layout/app-layout";
 import { SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
 import { useIsMobile } from "@/hooks/use-mobile";
 
-export const Route = createFileRoute("/(authenicated)/$slug/projects/")({
+export const Route = createFileRoute(
+	"/(authenicated)/$slug/_workspace/projects/",
+)({
 	component: RouteComponent,
+	head: () => {
+		return {
+			meta: [
+				{
+					title: "Projects",
+				},
+				{
+					name: "description",
+					content: "All my projects",
+				},
+			],
+		};
+	},
 });
+
+import { TeleportHeader } from "@/components/layout/header-context";
 
 function RouteComponent() {
 	return (
-		<MainLayout header={<Header />}>
+		<>
+			<TeleportHeader>
+				<Header />
+			</TeleportHeader>
 			<div className="container">
 				<span className="font-bold text-3xl">Projects</span>
 			</div>
-		</MainLayout>
+		</>
 	);
 }
 

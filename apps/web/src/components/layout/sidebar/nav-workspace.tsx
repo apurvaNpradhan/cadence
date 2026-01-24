@@ -34,7 +34,7 @@ export function NavWorkspace({
 		authClient.useListOrganizations();
 	const currentWorkspace = workspaces?.find((w) => w.id === activeWorkspaceId);
 
-	const handleSwitchWorkspace = (workspaceId: string) => {
+	const handleSwitchWorkspace = async (workspaceId: string) => {
 		const workspace = workspaces?.find((w) => w.id === workspaceId);
 		if (!workspace) return;
 
@@ -54,6 +54,7 @@ export function NavWorkspace({
 				},
 			};
 		});
+		await queryClient.invalidateQueries();
 		navigate({
 			to: "/$slug/home",
 			params: { slug: workspace.slug as string },

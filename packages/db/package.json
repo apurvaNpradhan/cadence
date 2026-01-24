@@ -17,9 +17,11 @@
 	},
 	"dependencies": {
 		"@cadence/env": "workspace:*",
+		"@cadence/shared": "workspace:*",
 		"@neondatabase/serverless": "^1.0.2",
 		"dotenv": "catalog:",
 		"drizzle-orm": "^0.45.1",
+		"drizzle-zod": "^0.8.3",
 		"ws": "^8.19.0",
 		"zod": "catalog:"
 	},

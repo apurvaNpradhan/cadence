@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import AppLayout from "@/components/layout/app-layout";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-export const Route = createFileRoute("/(authenicated)/$slug/home/")({
+export const Route = createFileRoute("/(authenicated)/$slug/_workspace/home/")({
 	component: RouteComponent,
 	beforeLoad({ context }) {
 		const { workspace } = context;
@@ -9,15 +8,18 @@ export const Route = createFileRoute("/(authenicated)/$slug/home/")({
 	},
 });
 
+import { TeleportHeader } from "@/components/layout/header-context";
+import { useWorkspaceConfig } from "@/features/workspaces/components/hooks/use-workspace";
+
 function RouteComponent() {
+	const { data: config, isPending } = useWorkspaceConfig();
 	return (
-		<AppLayout header={<Header />}>
-			<div className="mx-auto w-full max-w-5xl space-y-8 px-4 py-8">
-				<div className="flex items-center justify-center">
-					<h1 className="font-bold text-3xl tracking-tight">{getGreeting()}</h1>
-				</div>
-			</div>
-		</AppLayout>
+		<>
+			<TeleportHeader>
+				<Header />
+			</TeleportHeader>
+			<h1>Home</h1>
+		</>
 	);
 }
 function Header() {

@@ -1,3 +1,4 @@
+//Refactor later
 import { env } from "@cadence/env/server";
 import { neon, neonConfig } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
@@ -9,3 +10,4 @@ neonConfig.poolQueryViaFetch = true;
 
 const sql = neon(env.DATABASE_URL || "");
 export const db = drizzle(sql, { schema });
+export type dbClient = typeof db;

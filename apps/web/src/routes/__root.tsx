@@ -28,11 +28,11 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
 	head: () => ({
 		meta: [
 			{
-				title: "base",
+				title: "Cadence",
 			},
 			{
 				name: "description",
-				content: "base is a web application",
+				content: "Be in flow with cadence. ",
 			},
 		],
 		links: [

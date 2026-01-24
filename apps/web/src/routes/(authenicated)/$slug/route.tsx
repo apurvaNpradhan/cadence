@@ -39,12 +39,7 @@ export const Route = createFileRoute("/(authenicated)/$slug")({
 			});
 
 			if (!error) {
-				await queryClient.invalidateQueries({
-					queryKey: sessionQueryOptions.queryKey,
-				});
-				await queryClient.refetchQueries({
-					queryKey: sessionQueryOptions.queryKey,
-				});
+				await queryClient.invalidateQueries();
 			}
 		}
 
@@ -60,6 +55,12 @@ export const Route = createFileRoute("/(authenicated)/$slug")({
 	component: RouteComponent,
 });
 
+import { HeaderProvider } from "@/components/layout/header-context";
+
 function RouteComponent() {
-	return <Outlet />;
+	return (
+		<HeaderProvider>
+			<Outlet />
+		</HeaderProvider>
+	);
 }

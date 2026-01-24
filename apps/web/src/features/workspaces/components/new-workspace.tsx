@@ -133,33 +133,33 @@ function NewWorkspaceModal() {
 							disabled={loadingLogo}
 						/>
 					</div>
+					<Controller
+						control={form.control}
+						name="name"
+						render={({ field, fieldState }) => (
+							<div>
+								<Input
+									{...field}
+									placeholder="Workspace Name"
+									className="border-none bg-transparent px-0 py-2 font-semibold shadow-none placeholder:opacity-30 focus-visible:ring-0 md:text-xl dark:bg-transparent"
+									autoFocus
+									onChange={(e) => {
+										field.onChange(e);
+										// Auto-generate slug from name if slug hasn't been manually edited
+										if (!form.formState.dirtyFields.slug) {
+											const slug = e.target.value
+												.toLowerCase()
+												.replace(/[^a-z0-9]+/g, "-")
+												.replace(/(^-|-$)+/g, "");
+											form.setValue("slug", slug, { shouldValidate: true });
+										}
+									}}
+								/>
+								{fieldState.error && <FieldError errors={[fieldState.error]} />}
+							</div>
+						)}
+					/>
 				</div>
-				<Controller
-					control={form.control}
-					name="name"
-					render={({ field, fieldState }) => (
-						<div>
-							<Input
-								{...field}
-								placeholder="Workspace Name"
-								className="border-none bg-transparent px-0 py-2 font-semibold shadow-none placeholder:opacity-30 focus-visible:ring-0 md:text-xl dark:bg-transparent"
-								autoFocus
-								onChange={(e) => {
-									field.onChange(e);
-									// Auto-generate slug from name if slug hasn't been manually edited
-									if (!form.formState.dirtyFields.slug) {
-										const slug = e.target.value
-											.toLowerCase()
-											.replace(/[^a-z0-9]+/g, "-")
-											.replace(/(^-|-$)+/g, "");
-										form.setValue("slug", slug, { shouldValidate: true });
-									}
-								}}
-							/>
-							{fieldState.error && <FieldError errors={[fieldState.error]} />}
-						</div>
-					)}
-				/>
 
 				<Controller
 					control={form.control}
@@ -173,7 +173,7 @@ function NewWorkspaceModal() {
 								<Input
 									{...field}
 									placeholder="slug"
-									className="h-7 border-none bg-transparent p-0 shadow-none focus-visible:ring-0"
+									className="h-7 border-none p-0 shadow-none focus-visible:ring-0 dark:bg-transparent"
 								/>
 							</div>
 							{fieldState.error && <FieldError errors={[fieldState.error]} />}

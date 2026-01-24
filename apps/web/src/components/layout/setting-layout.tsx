@@ -26,6 +26,8 @@ const isEmptyHeader = (header: React.ReactNode | undefined): boolean => {
 	return false;
 };
 
+import { HeaderOutlet } from "./header-context";
+
 export default function SettingLayout({
 	children,
 	header,
@@ -36,17 +38,20 @@ export default function SettingLayout({
 		2: "h-[calc(100svh-80px)] lg:h-[calc(100svh-96px)]",
 	};
 	const isMobile = useIsMobile();
+
+	const effectiveHeader = header || <HeaderOutlet />;
+
 	return (
 		<SidebarProvider>
 			<SettingSidebar />
 			<div className="h-svh w-full overflow-hidden lg:p-2">
 				{isMobile && <SidebarTrigger />}
 				<div className="flex h-full w-full flex-col items-center justify-start overflow-hidden bg-container lg:rounded-md lg:border">
-					{header}
+					{effectiveHeader}
 					<div
 						className={cn(
 							"w-full overflow-auto",
-							isEmptyHeader(header)
+							isEmptyHeader(effectiveHeader)
 								? "h-full"
 								: height[headersNumber as keyof typeof height],
 						)}

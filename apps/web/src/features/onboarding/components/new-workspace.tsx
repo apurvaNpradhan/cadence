@@ -63,7 +63,7 @@ export default function OnboardingWorkspaceForm() {
 									<Input
 										{...field}
 										placeholder="Workspace Name"
-										className="border-none bg-transparent px-0 py-2 font-semibold shadow-none placeholder:opacity-30 focus-visible:ring-0 md:text-xl dark:bg-transparent"
+										className="border-none px-0 py-2 font-semibold shadow-none placeholder:opacity-30 focus-visible:ring-0 md:text-xl dark:bg-transparent dark:bg-transparent"
 										autoFocus
 										onChange={(e) => {
 											field.onChange(e);

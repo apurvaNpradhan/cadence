@@ -24,8 +24,10 @@ import { Route as authenicatedSlugRouteRouteImport } from './routes/(authenicate
 import { Route as authenicatedOnboardingIndexRouteImport } from './routes/(authenicated)/onboarding/index'
 import { Route as authenicatedOnboardingWorkspaceRouteImport } from './routes/(authenicated)/onboarding/workspace'
 import { Route as authenicatedOnboardingCompleteRouteImport } from './routes/(authenicated)/onboarding/complete'
-import { Route as authenicatedSlugProjectsIndexRouteImport } from './routes/(authenicated)/$slug/projects/index'
-import { Route as authenicatedSlugHomeIndexRouteImport } from './routes/(authenicated)/$slug/home/index'
+import { Route as authenicatedSlugSettingsRouteRouteImport } from './routes/(authenicated)/$slug/settings/route'
+import { Route as authenicatedSlugWorkspaceRouteRouteImport } from './routes/(authenicated)/$slug/_workspace/route'
+import { Route as authenicatedSlugWorkspaceProjectsIndexRouteImport } from './routes/(authenicated)/$slug/_workspace/projects/index'
+import { Route as authenicatedSlugWorkspaceHomeIndexRouteImport } from './routes/(authenicated)/$slug/_workspace/home/index'
 import { Route as authenicatedSlugSettingsWorkspacePeopleRouteImport } from './routes/(authenicated)/$slug/settings/workspace/people'
 import { Route as authenicatedSlugSettingsWorkspaceGeneralRouteImport } from './routes/(authenicated)/$slug/settings/workspace/general'
 import { Route as authenicatedSlugSettingsAccountProfileIndexRouteImport } from './routes/(authenicated)/$slug/settings/account/profile/index'
@@ -108,45 +110,56 @@ const authenicatedOnboardingCompleteRoute =
     path: '/complete',
     getParentRoute: () => authenicatedOnboardingRouteRoute,
   } as any)
-const authenicatedSlugProjectsIndexRoute =
-  authenicatedSlugProjectsIndexRouteImport.update({
-    id: '/projects/',
-    path: '/projects/',
+const authenicatedSlugSettingsRouteRoute =
+  authenicatedSlugSettingsRouteRouteImport.update({
+    id: '/settings',
+    path: '/settings',
     getParentRoute: () => authenicatedSlugRouteRoute,
   } as any)
-const authenicatedSlugHomeIndexRoute =
-  authenicatedSlugHomeIndexRouteImport.update({
+const authenicatedSlugWorkspaceRouteRoute =
+  authenicatedSlugWorkspaceRouteRouteImport.update({
+    id: '/_workspace',
+    getParentRoute: () => authenicatedSlugRouteRoute,
+  } as any)
+const authenicatedSlugWorkspaceProjectsIndexRoute =
+  authenicatedSlugWorkspaceProjectsIndexRouteImport.update({
+    id: '/projects/',
+    path: '/projects/',
+    getParentRoute: () => authenicatedSlugWorkspaceRouteRoute,
+  } as any)
+const authenicatedSlugWorkspaceHomeIndexRoute =
+  authenicatedSlugWorkspaceHomeIndexRouteImport.update({
     id: '/home/',
     path: '/home/',
-    getParentRoute: () => authenicatedSlugRouteRoute,
+    getParentRoute: () => authenicatedSlugWorkspaceRouteRoute,
   } as any)
 const authenicatedSlugSettingsWorkspacePeopleRoute =
   authenicatedSlugSettingsWorkspacePeopleRouteImport.update({
-    id: '/settings/workspace/people',
-    path: '/settings/workspace/people',
-    getParentRoute: () => authenicatedSlugRouteRoute,
+    id: '/workspace/people',
+    path: '/workspace/people',
+    getParentRoute: () => authenicatedSlugSettingsRouteRoute,
   } as any)
 const authenicatedSlugSettingsWorkspaceGeneralRoute =
   authenicatedSlugSettingsWorkspaceGeneralRouteImport.update({
-    id: '/settings/workspace/general',
-    path: '/settings/workspace/general',
-    getParentRoute: () => authenicatedSlugRouteRoute,
+    id: '/workspace/general',
+    path: '/workspace/general',
+    getParentRoute: () => authenicatedSlugSettingsRouteRoute,
   } as any)
 const authenicatedSlugSettingsAccountProfileIndexRoute =
   authenicatedSlugSettingsAccountProfileIndexRouteImport.update({
-    id: '/settings/account/profile/',
-    path: '/settings/account/profile/',
-    getParentRoute: () => authenicatedSlugRouteRoute,
+    id: '/account/profile/',
+    path: '/account/profile/',
+    getParentRoute: () => authenicatedSlugSettingsRouteRoute,
   } as any)
 const authenicatedSlugSettingsAccountPreferencesIndexRoute =
   authenicatedSlugSettingsAccountPreferencesIndexRouteImport.update({
-    id: '/settings/account/preferences/',
-    path: '/settings/account/preferences/',
-    getParentRoute: () => authenicatedSlugRouteRoute,
+    id: '/account/preferences/',
+    path: '/account/preferences/',
+    getParentRoute: () => authenicatedSlugSettingsRouteRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
-  '/$slug': typeof authenicatedSlugRouteRouteWithChildren
+  '/$slug': typeof authenicatedSlugWorkspaceRouteRouteWithChildren
   '/onboarding': typeof authenicatedOnboardingRouteRouteWithChildren
   '/goodbye': typeof publicGoodbyeRoute
   '/privacy': typeof publicPrivacyRoute
@@ -156,18 +169,19 @@ export interface FileRoutesByFullPath {
   '/sign-in': typeof signSignInRoute
   '/sign-up': typeof signSignUpRoute
   '/': typeof publicIndexRoute
+  '/$slug/settings': typeof authenicatedSlugSettingsRouteRouteWithChildren
   '/onboarding/complete': typeof authenicatedOnboardingCompleteRoute
   '/onboarding/workspace': typeof authenicatedOnboardingWorkspaceRoute
   '/onboarding/': typeof authenicatedOnboardingIndexRoute
-  '/$slug/home/': typeof authenicatedSlugHomeIndexRoute
-  '/$slug/projects/': typeof authenicatedSlugProjectsIndexRoute
   '/$slug/settings/workspace/general': typeof authenicatedSlugSettingsWorkspaceGeneralRoute
   '/$slug/settings/workspace/people': typeof authenicatedSlugSettingsWorkspacePeopleRoute
+  '/$slug/home/': typeof authenicatedSlugWorkspaceHomeIndexRoute
+  '/$slug/projects/': typeof authenicatedSlugWorkspaceProjectsIndexRoute
   '/$slug/settings/account/preferences/': typeof authenicatedSlugSettingsAccountPreferencesIndexRoute
   '/$slug/settings/account/profile/': typeof authenicatedSlugSettingsAccountProfileIndexRoute
 }
 export interface FileRoutesByTo {
-  '/$slug': typeof authenicatedSlugRouteRouteWithChildren
+  '/$slug': typeof authenicatedSlugWorkspaceRouteRouteWithChildren
   '/goodbye': typeof publicGoodbyeRoute
   '/privacy': typeof publicPrivacyRoute
   '/tos': typeof publicTosRoute
@@ -176,13 +190,14 @@ export interface FileRoutesByTo {
   '/sign-in': typeof signSignInRoute
   '/sign-up': typeof signSignUpRoute
   '/': typeof publicIndexRoute
+  '/$slug/settings': typeof authenicatedSlugSettingsRouteRouteWithChildren
   '/onboarding/complete': typeof authenicatedOnboardingCompleteRoute
   '/onboarding/workspace': typeof authenicatedOnboardingWorkspaceRoute
   '/onboarding': typeof authenicatedOnboardingIndexRoute
-  '/$slug/home': typeof authenicatedSlugHomeIndexRoute
-  '/$slug/projects': typeof authenicatedSlugProjectsIndexRoute
   '/$slug/settings/workspace/general': typeof authenicatedSlugSettingsWorkspaceGeneralRoute
   '/$slug/settings/workspace/people': typeof authenicatedSlugSettingsWorkspacePeopleRoute
+  '/$slug/home': typeof authenicatedSlugWorkspaceHomeIndexRoute
+  '/$slug/projects': typeof authenicatedSlugWorkspaceProjectsIndexRoute
   '/$slug/settings/account/preferences': typeof authenicatedSlugSettingsAccountPreferencesIndexRoute
   '/$slug/settings/account/profile': typeof authenicatedSlugSettingsAccountProfileIndexRoute
 }
@@ -200,13 +215,15 @@ export interface FileRoutesById {
   '/(sign)/sign-in': typeof signSignInRoute
   '/(sign)/sign-up': typeof signSignUpRoute
   '/(public)/': typeof publicIndexRoute
+  '/(authenicated)/$slug/_workspace': typeof authenicatedSlugWorkspaceRouteRouteWithChildren
+  '/(authenicated)/$slug/settings': typeof authenicatedSlugSettingsRouteRouteWithChildren
   '/(authenicated)/onboarding/complete': typeof authenicatedOnboardingCompleteRoute
   '/(authenicated)/onboarding/workspace': typeof authenicatedOnboardingWorkspaceRoute
   '/(authenicated)/onboarding/': typeof authenicatedOnboardingIndexRoute
-  '/(authenicated)/$slug/home/': typeof authenicatedSlugHomeIndexRoute
-  '/(authenicated)/$slug/projects/': typeof authenicatedSlugProjectsIndexRoute
   '/(authenicated)/$slug/settings/workspace/general': typeof authenicatedSlugSettingsWorkspaceGeneralRoute
   '/(authenicated)/$slug/settings/workspace/people': typeof authenicatedSlugSettingsWorkspacePeopleRoute
+  '/(authenicated)/$slug/_workspace/home/': typeof authenicatedSlugWorkspaceHomeIndexRoute
+  '/(authenicated)/$slug/_workspace/projects/': typeof authenicatedSlugWorkspaceProjectsIndexRoute
   '/(authenicated)/$slug/settings/account/preferences/': typeof authenicatedSlugSettingsAccountPreferencesIndexRoute
   '/(authenicated)/$slug/settings/account/profile/': typeof authenicatedSlugSettingsAccountProfileIndexRoute
 }
@@ -223,13 +240,14 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/sign-up'
     | '/'
+    | '/$slug/settings'
     | '/onboarding/complete'
     | '/onboarding/workspace'
     | '/onboarding/'
-    | '/$slug/home/'
-    | '/$slug/projects/'
     | '/$slug/settings/workspace/general'
     | '/$slug/settings/workspace/people'
+    | '/$slug/home/'
+    | '/$slug/projects/'
     | '/$slug/settings/account/preferences/'
     | '/$slug/settings/account/profile/'
   fileRoutesByTo: FileRoutesByTo
@@ -243,13 +261,14 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/sign-up'
     | '/'
+    | '/$slug/settings'
     | '/onboarding/complete'
     | '/onboarding/workspace'
     | '/onboarding'
-    | '/$slug/home'
-    | '/$slug/projects'
     | '/$slug/settings/workspace/general'
     | '/$slug/settings/workspace/people'
+    | '/$slug/home'
+    | '/$slug/projects'
     | '/$slug/settings/account/preferences'
     | '/$slug/settings/account/profile'
   id:
@@ -266,13 +285,15 @@ export interface FileRouteTypes {
     | '/(sign)/sign-in'
     | '/(sign)/sign-up'
     | '/(public)/'
+    | '/(authenicated)/$slug/_workspace'
+    | '/(authenicated)/$slug/settings'
     | '/(authenicated)/onboarding/complete'
     | '/(authenicated)/onboarding/workspace'
     | '/(authenicated)/onboarding/'
-    | '/(authenicated)/$slug/home/'
-    | '/(authenicated)/$slug/projects/'
     | '/(authenicated)/$slug/settings/workspace/general'
     | '/(authenicated)/$slug/settings/workspace/people'
+    | '/(authenicated)/$slug/_workspace/home/'
+    | '/(authenicated)/$slug/_workspace/projects/'
     | '/(authenicated)/$slug/settings/account/preferences/'
     | '/(authenicated)/$slug/settings/account/profile/'
   fileRoutesById: FileRoutesById
@@ -393,71 +414,117 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authenicatedOnboardingCompleteRouteImport
       parentRoute: typeof authenicatedOnboardingRouteRoute
     }
-    '/(authenicated)/$slug/projects/': {
-      id: '/(authenicated)/$slug/projects/'
-      path: '/projects'
-      fullPath: '/$slug/projects/'
-      preLoaderRoute: typeof authenicatedSlugProjectsIndexRouteImport
+    '/(authenicated)/$slug/settings': {
+      id: '/(authenicated)/$slug/settings'
+      path: '/settings'
+      fullPath: '/$slug/settings'
+      preLoaderRoute: typeof authenicatedSlugSettingsRouteRouteImport
       parentRoute: typeof authenicatedSlugRouteRoute
     }
-    '/(authenicated)/$slug/home/': {
-      id: '/(authenicated)/$slug/home/'
+    '/(authenicated)/$slug/_workspace': {
+      id: '/(authenicated)/$slug/_workspace'
+      path: ''
+      fullPath: '/$slug'
+      preLoaderRoute: typeof authenicatedSlugWorkspaceRouteRouteImport
+      parentRoute: typeof authenicatedSlugRouteRoute
+    }
+    '/(authenicated)/$slug/_workspace/projects/': {
+      id: '/(authenicated)/$slug/_workspace/projects/'
+      path: '/projects'
+      fullPath: '/$slug/projects/'
+      preLoaderRoute: typeof authenicatedSlugWorkspaceProjectsIndexRouteImport
+      parentRoute: typeof authenicatedSlugWorkspaceRouteRoute
+    }
+    '/(authenicated)/$slug/_workspace/home/': {
+      id: '/(authenicated)/$slug/_workspace/home/'
       path: '/home'
       fullPath: '/$slug/home/'
-      preLoaderRoute: typeof authenicatedSlugHomeIndexRouteImport
-      parentRoute: typeof authenicatedSlugRouteRoute
+      preLoaderRoute: typeof authenicatedSlugWorkspaceHomeIndexRouteImport
+      parentRoute: typeof authenicatedSlugWorkspaceRouteRoute
     }
     '/(authenicated)/$slug/settings/workspace/people': {
       id: '/(authenicated)/$slug/settings/workspace/people'
-      path: '/settings/workspace/people'
+      path: '/workspace/people'
       fullPath: '/$slug/settings/workspace/people'
       preLoaderRoute: typeof authenicatedSlugSettingsWorkspacePeopleRouteImport
-      parentRoute: typeof authenicatedSlugRouteRoute
+      parentRoute: typeof authenicatedSlugSettingsRouteRoute
     }
     '/(authenicated)/$slug/settings/workspace/general': {
       id: '/(authenicated)/$slug/settings/workspace/general'
-      path: '/settings/workspace/general'
+      path: '/workspace/general'
       fullPath: '/$slug/settings/workspace/general'
       preLoaderRoute: typeof authenicatedSlugSettingsWorkspaceGeneralRouteImport
-      parentRoute: typeof authenicatedSlugRouteRoute
+      parentRoute: typeof authenicatedSlugSettingsRouteRoute
     }
     '/(authenicated)/$slug/settings/account/profile/': {
       id: '/(authenicated)/$slug/settings/account/profile/'
-      path: '/settings/account/profile'
+      path: '/account/profile'
       fullPath: '/$slug/settings/account/profile/'
       preLoaderRoute: typeof authenicatedSlugSettingsAccountProfileIndexRouteImport
-      parentRoute: typeof authenicatedSlugRouteRoute
+      parentRoute: typeof authenicatedSlugSettingsRouteRoute
     }
     '/(authenicated)/$slug/settings/account/preferences/': {
       id: '/(authenicated)/$slug/settings/account/preferences/'
-      path: '/settings/account/preferences'
+      path: '/account/preferences'
       fullPath: '/$slug/settings/account/preferences/'
       preLoaderRoute: typeof authenicatedSlugSettingsAccountPreferencesIndexRouteImport
-      parentRoute: typeof authenicatedSlugRouteRoute
+      parentRoute: typeof authenicatedSlugSettingsRouteRoute
     }
   }
 }
 
-interface authenicatedSlugRouteRouteChildren {
-  authenicatedSlugHomeIndexRoute: typeof authenicatedSlugHomeIndexRoute
-  authenicatedSlugProjectsIndexRoute: typeof authenicatedSlugProjectsIndexRoute
+interface authenicatedSlugWorkspaceRouteRouteChildren {
+  authenicatedSlugWorkspaceHomeIndexRoute: typeof authenicatedSlugWorkspaceHomeIndexRoute
+  authenicatedSlugWorkspaceProjectsIndexRoute: typeof authenicatedSlugWorkspaceProjectsIndexRoute
+}
+
+const authenicatedSlugWorkspaceRouteRouteChildren: authenicatedSlugWorkspaceRouteRouteChildren =
+  {
+    authenicatedSlugWorkspaceHomeIndexRoute:
+      authenicatedSlugWorkspaceHomeIndexRoute,
+    authenicatedSlugWorkspaceProjectsIndexRoute:
+      authenicatedSlugWorkspaceProjectsIndexRoute,
+  }
+
+const authenicatedSlugWorkspaceRouteRouteWithChildren =
+  authenicatedSlugWorkspaceRouteRoute._addFileChildren(
+    authenicatedSlugWorkspaceRouteRouteChildren,
+  )
+
+interface authenicatedSlugSettingsRouteRouteChildren {
   authenicatedSlugSettingsWorkspaceGeneralRoute: typeof authenicatedSlugSettingsWorkspaceGeneralRoute
   authenicatedSlugSettingsWorkspacePeopleRoute: typeof authenicatedSlugSettingsWorkspacePeopleRoute
   authenicatedSlugSettingsAccountPreferencesIndexRoute: typeof authenicatedSlugSettingsAccountPreferencesIndexRoute
   authenicatedSlugSettingsAccountProfileIndexRoute: typeof authenicatedSlugSettingsAccountProfileIndexRoute
 }
 
+const authenicatedSlugSettingsRouteRouteChildren: authenicatedSlugSettingsRouteRouteChildren =
+  {
+    authenicatedSlugSettingsWorkspaceGeneralRoute:
+      authenicatedSlugSettingsWorkspaceGeneralRoute,
+    authenicatedSlugSettingsWorkspacePeopleRoute:
+      authenicatedSlugSettingsWorkspacePeopleRoute,
+    authenicatedSlugSettingsAccountPreferencesIndexRoute:
+      authenicatedSlugSettingsAccountPreferencesIndexRoute,
+    authenicatedSlugSettingsAccountProfileIndexRoute:
+      authenicatedSlugSettingsAccountProfileIndexRoute,
+  }
+
+const authenicatedSlugSettingsRouteRouteWithChildren =
+  authenicatedSlugSettingsRouteRoute._addFileChildren(
+    authenicatedSlugSettingsRouteRouteChildren,
+  )
+
+interface authenicatedSlugRouteRouteChildren {
+  authenicatedSlugWorkspaceRouteRoute: typeof authenicatedSlugWorkspaceRouteRouteWithChildren
+  authenicatedSlugSettingsRouteRoute: typeof authenicatedSlugSettingsRouteRouteWithChildren
+}
+
 const authenicatedSlugRouteRouteChildren: authenicatedSlugRouteRouteChildren = {
-  authenicatedSlugHomeIndexRoute: authenicatedSlugHomeIndexRoute,
-  authenicatedSlugProjectsIndexRoute: authenicatedSlugProjectsIndexRoute,
-  authenicatedSlugSettingsWorkspaceGeneralRoute:
-    authenicatedSlugSettingsWorkspaceGeneralRoute,
-  authenicatedSlugSettingsWorkspacePeopleRoute:
-    authenicatedSlugSettingsWorkspacePeopleRoute,
-  authenicatedSlugSettingsAccountPreferencesIndexRoute:
-    authenicatedSlugSettingsAccountPreferencesIndexRoute,
-  authenicatedSlugSettingsAccountProfileIndexRoute:
-    authenicatedSlugSettingsAccountProfileIndexRoute,
+  authenicatedSlugWorkspaceRouteRoute:
+    authenicatedSlugWorkspaceRouteRouteWithChildren,
+  authenicatedSlugSettingsRouteRoute:
+    authenicatedSlugSettingsRouteRouteWithChildren,
 }
 
 const authenicatedSlugRouteRouteWithChildren =

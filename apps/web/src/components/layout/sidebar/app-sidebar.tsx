@@ -1,4 +1,10 @@
-import { IconHome, IconInbox, IconLayoutKanban } from "@tabler/icons-react";
+import {
+	IconHome,
+	IconHomeFilled,
+	IconInbox,
+	IconLayoutKanban,
+	IconLayoutKanbanFilled,
+} from "@tabler/icons-react";
 import { useLoaderData, useNavigate } from "@tanstack/react-router";
 import type React from "react";
 import {
@@ -36,22 +42,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 						<SidebarMenuButton
 							size={"sm"}
 							className="text-md"
-							isActive={isActive(`${workspace.slug}/inbox`)}
-							onClick={() =>
-								navigate({
-									to: "/$slug/inbox",
-									params: {
-										slug: workspace.slug,
-									},
-								})
-							}
-						>
-							<IconInbox />
-							Inbox
-						</SidebarMenuButton>
-						<SidebarMenuButton
-							size={"sm"}
-							className="text-md"
 							isActive={isActive(`${workspace.slug}/home`)}
 							onClick={() =>
 								navigate({
@@ -62,7 +52,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 								})
 							}
 						>
-							<IconHome />
+							<IconHomeFilled />
 							Home
 						</SidebarMenuButton>
 						<SidebarMenuButton
@@ -78,7 +68,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 								})
 							}
 						>
-							<IconLayoutKanban />
+							<IconLayoutKanbanFilled />
 							Projects
 						</SidebarMenuButton>
 					</SidebarGroupContent>

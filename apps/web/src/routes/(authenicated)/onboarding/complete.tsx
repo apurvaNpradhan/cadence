@@ -72,7 +72,6 @@ function RouteComponent() {
 			};
 		});
 
-		// Invalidate and refetch to ensure we have the latest data from server
 		await Promise.all([
 			queryClient.invalidateQueries({
 				queryKey: sessionQueryOptions.queryKey,
