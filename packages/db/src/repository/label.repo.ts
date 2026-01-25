@@ -27,6 +27,7 @@ export const labelRepo = {
 			.values(args.input)
 			.returning({ id: labels.id });
 	},
+
 	setProjectLabels: async (
 		db: DB,
 		args: {
@@ -34,20 +35,18 @@ export const labelRepo = {
 			labelIds: string[];
 		},
 	) => {
-		await db.transaction(async (tx) => {
-			await tx
-				.delete(projectLabelMappings)
-				.where(eq(projectLabelMappings.projectId, args.projectId));
+		await db
+			.delete(projectLabelMappings)
+			.where(eq(projectLabelMappings.projectId, args.projectId));
 
-			if (args.labelIds.length > 0) {
-				await tx.insert(projectLabelMappings).values(
-					args.labelIds.map((labelId) => ({
-						projectId: args.projectId,
-						labelId,
-					})),
-				);
-			}
-		});
+		if (args.labelIds.length > 0) {
+			await db.insert(projectLabelMappings).values(
+				args.labelIds.map((labelId) => ({
+					projectId: args.projectId,
+					labelId,
+				})),
+			);
+		}
 	},
 	update: async (
 		db: DB,

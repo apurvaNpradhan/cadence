@@ -19,7 +19,7 @@ export const labelRouter = {
 					...input,
 					organizationId: context.workspace.id,
 					contentType: "project",
-					createdBy: context.user.id,
+					createdBy: context.session.user.id,
 				},
 			});
 			return result;
@@ -33,7 +33,7 @@ export const labelRouter = {
 					...input,
 					organizationId: context.workspace.id,
 					contentType: "task",
-					createdBy: context.user.id,
+					createdBy: context.session.user.id,
 				},
 			});
 			return result;

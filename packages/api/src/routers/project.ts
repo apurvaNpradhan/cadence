@@ -154,37 +154,28 @@ export const projectRouter = {
 					});
 				}
 
-				let statusId: bigint | null = null;
+				let statusId: bigint | undefined;
 				if (input.projectStatusPublicId) {
-					statusId = await projectStatusRepo.getIdByPublicId(tx, {
+					const resolvedStatusId = await projectStatusRepo.getIdByPublicId(tx, {
 						publicId: input.projectStatusPublicId,
 					});
 
-					if (!statusId) {
+					if (!resolvedStatusId) {
 						throw errors.PROJECT_STATUS_NOT_FOUND({
 							data: {
 								projectStatusPublicId: input.projectStatusPublicId,
 							},
 						});
 					}
+					statusId = resolvedStatusId;
 				}
-
-				const [result] = await projectRepo.update(tx, {
+				await projectRepo.update(tx, {
 					id: projectId,
 					input: {
 						...input,
-						statusId: statusId ?? undefined,
+						statusId,
 					},
 				});
-
-				if (input.labels && result) {
-					await labelRepo.setProjectLabels(tx, {
-						projectId: result.id,
-						labelIds: input.labels.map((l) => l.labelId),
-					});
-				}
-
-				return result;
 			});
 		}),
 

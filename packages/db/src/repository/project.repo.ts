@@ -17,13 +17,27 @@ export const projectRepo = {
 	},
 
 	getById: async (db: DB, args: { id: bigint }) => {
-		const result = await db
-			.select()
-			.from(projects)
-			.where(eq(projects.id, args.id))
-			.limit(1);
-
-		return result[0] ?? null;
+		const result = await db.query.projects.findFirst({
+			where: eq(projects.id, args.id),
+			with: {
+				projectStatus: {
+					columns: {
+						publicId: true,
+					},
+				},
+				projectLabelMappings: {
+					columns: {},
+					with: {
+						label: {
+							columns: {
+								id: true,
+							},
+						},
+					},
+				},
+			},
+		});
+		return result;
 	},
 
 	getIdByPublicId: async (db: DB, args: { publicId: string }) => {

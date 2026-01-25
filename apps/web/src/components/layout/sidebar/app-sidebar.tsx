@@ -1,10 +1,4 @@
-import {
-	IconHome,
-	IconHomeFilled,
-	IconInbox,
-	IconLayoutKanban,
-	IconLayoutKanbanFilled,
-} from "@tabler/icons-react";
+import { IconHomeFilled, IconLayoutKanbanFilled } from "@tabler/icons-react";
 import { useLoaderData, useNavigate } from "@tanstack/react-router";
 import type React from "react";
 import {

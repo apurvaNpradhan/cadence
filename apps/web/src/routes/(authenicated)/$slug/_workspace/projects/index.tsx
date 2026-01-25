@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -22,8 +22,11 @@ export const Route = createFileRoute(
 });
 
 import { TeleportHeader } from "@/components/layout/header-context";
+import { useProjects } from "@/features/projects/hooks/use-project";
 
 function RouteComponent() {
+	const { data } = useProjects();
+	const { slug } = Route.useParams();
 	return (
 		<>
 			<TeleportHeader>
@@ -31,6 +34,17 @@ function RouteComponent() {
 			</TeleportHeader>
 			<div className="container">
 				<span className="font-bold text-3xl">Projects</span>
+				<div className="flex flex-col gap-2">
+					{data?.map((project) => (
+						<Link
+							to={"/$slug/projects/$id"}
+							params={{ id: project.publicId, slug: slug }}
+							key={project.publicId}
+						>
+							{project.name}
+						</Link>
+					))}
+				</div>
 			</div>
 		</>
 	);

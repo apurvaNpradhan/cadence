@@ -1,6 +1,5 @@
 import { generateKey } from "@cadence/shared/utils";
 import * as reactQuery from "@tanstack/react-query";
-import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { orpc, queryClient } from "@/utils/orpc";
 
@@ -9,7 +8,7 @@ export const useCreateProjectStatus = () => {
 		orpc.workspace.getWorkspaceConfig.queryOptions();
 	return reactQuery.useMutation(
 		orpc.projectStatus.create.mutationOptions({
-			onMutate: async (variables, context) => {
+			onMutate: async (variables, _context) => {
 				await queryClient.cancelQueries(workspaceQueryOptions);
 				const previousConfig = queryClient.getQueryData(
 					workspaceQueryOptions.queryKey,
@@ -42,7 +41,7 @@ export const useCreateProjectStatus = () => {
 				}
 				return { previousConfig };
 			},
-			onError: (err, variables, context) => {
+			onError: (_err, _variables, context) => {
 				if (context?.previousConfig) {
 					queryClient.setQueryData(
 						workspaceQueryOptions.queryKey,

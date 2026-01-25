@@ -4,6 +4,7 @@ import {
 	index,
 	pgEnum,
 	pgTable,
+	primaryKey,
 	uuid,
 	varchar,
 } from "drizzle-orm/pg-core";
@@ -44,12 +45,12 @@ export const projectLabelMappings = pgTable(
 			.notNull()
 			.references(() => labels.id, { onDelete: "cascade" }),
 	},
-	(t) => [
-		index("project_label_mappings_projectId_idx").on(t.projectId),
-		index("project_label_mappings_labelId_idx").on(t.labelId),
-	],
+	(t) => ({
+		pk: primaryKey({ columns: [t.projectId, t.labelId] }),
+		projectIdx: index("project_label_mappings_projectId_idx").on(t.projectId),
+		labelIdx: index("project_label_mappings_labelId_idx").on(t.labelId),
+	}),
 );
-
 /* export const taskLabelMappings = pgTable(
 	"task_label_mappings",
 	{

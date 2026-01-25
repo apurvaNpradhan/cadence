@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import type { dbClient } from "..";
 import { organization } from "../schema";
 
@@ -8,7 +8,7 @@ export const workspaceRepo = {
 		args: { organizationId: string },
 	) => {
 		const result = await db.query.organization.findFirst({
-			where: and(eq(organization.id, args.organizationId)),
+			where: eq(organization.id, args.organizationId),
 			columns: {
 				id: true,
 				slug: true,
@@ -38,6 +38,29 @@ export const workspaceRepo = {
 				},
 			},
 		});
-		return result;
+
+		if (!result) return null;
+
+		const projectLabels = [];
+		const taskLabels = [];
+
+		for (const label of result.labels) {
+			if (label.contentType === "project") {
+				projectLabels.push(label);
+			}
+			if (label.contentType === "task") {
+				taskLabels.push(label);
+			}
+		}
+
+		return {
+			id: result.id,
+			slug: result.slug,
+			projectStatuses: result.projectStatuses,
+			labels: {
+				project: projectLabels,
+				task: taskLabels,
+			},
+		};
 	},
 };

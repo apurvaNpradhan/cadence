@@ -15,7 +15,7 @@ import * as schema from "./schema";
 neonConfig.webSocketConstructor = ws;
 neonConfig.poolQueryViaFetch = true;
 
-const sql = neon(env.DATABASE_URL || "");
+const _sql = neon(env.DATABASE_URL || "");
 export const db = drizzle({ connection: env.DATABASE_URL, ws: ws, schema });
 export type dbClient = typeof db;
 

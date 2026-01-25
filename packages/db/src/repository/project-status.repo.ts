@@ -1,7 +1,7 @@
 import { DEFAULT_PROJECT_STATUSES } from "@cadence/shared/constants";
 import { desc, eq } from "drizzle-orm";
 import type z from "zod";
-import type { DB, dbClient } from "..";
+import type { DB } from "..";
 import type {
 	CreateProjectStatusSchema,
 	UpdateProjectStatusSchema,
