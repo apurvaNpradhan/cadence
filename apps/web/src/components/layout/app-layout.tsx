@@ -1,6 +1,6 @@
 import React from "react";
 import { AppSidebar } from "@/components/layout/sidebar/app-sidebar";
-import { SidebarProvider } from "@/components/ui/sidebar";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 import { HeaderOutlet } from "./header-context";
 
@@ -41,12 +41,12 @@ export default function MainLayout({
 	return (
 		<SidebarProvider>
 			<AppSidebar />
-			<div className="h-svh w-full overflow-hidden lg:p-2">
-				<div className="flex h-full w-full flex-col items-center justify-start overflow-hidden lg:rounded-md lg:border">
+			<div className="h-svh w-full lg:p-2">
+				<div className="flex h-full w-full flex-col items-center justify-start overflow-hidden bg-container lg:rounded-md lg:border">
 					{effectiveHeader}
 					<div
 						className={cn(
-							"relative w-full overflow-auto md:max-w-6xl",
+							"w-full overflow-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
 							isEmptyHeader(effectiveHeader)
 								? "h-full"
 								: height[headersNumber as keyof typeof height],

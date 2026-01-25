@@ -168,7 +168,7 @@ function NewWorkspaceModal() {
 						<div>
 							<div className="flex items-center gap-2 rounded-md border bg-muted/50 px-3 py-1">
 								<span className="text-muted-foreground text-sm">
-									meraki.com/
+									cadence.com/
 								</span>
 								<Input
 									{...field}

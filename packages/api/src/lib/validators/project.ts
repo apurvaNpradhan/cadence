@@ -9,6 +9,7 @@ export const CreateProjectInput = CreateProjectSchema.pick({
 	summary: true,
 	priority: true,
 	icon: true,
+	description: true,
 	colorCode: true,
 	startDate: true,
 	targetDate: true,
@@ -22,6 +23,7 @@ export type CreateProjectInput = z.infer<typeof CreateProjectInput>;
 export const UpdateProjectInput = UpdateProjectSchema.pick({
 	name: true,
 	summary: true,
+	description: true,
 	priority: true,
 	position: true,
 	icon: true,
